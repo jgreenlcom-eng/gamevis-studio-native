@@ -177,9 +177,10 @@ public sealed class SceneRenderer
 
             if (s.SnapLines)
             {
-                var pen = new Pen(colBrush, 1.5) { Opacity = 0.55 };
-                pen.Freeze();
-                dc.DrawLine(pen, new Point(w / 2, h), feet);
+                var snapBrush = Draw.Brush((byte)0x8C, ToHex(col));
+                var snapPen = new Pen(snapBrush, 1.5);
+                snapPen.Freeze();
+                dc.DrawLine(snapPen, new Point(w / 2, h), feet);
             }
 
             var shadow = new SolidColorBrush(Color.FromArgb(0x66, 0, 0, 0));
@@ -256,6 +257,8 @@ public sealed class SceneRenderer
             }
         }
     }
+
+    private static string ToHex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
 
     private static void DrawInfoPanel(DrawingContext dc, double w, double h, SceneState sc)
     {
