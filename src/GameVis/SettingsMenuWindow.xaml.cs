@@ -1,6 +1,11 @@
+using System.Globalization;
+using System.IO;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Shapes;
 using Microsoft.Win32;
 
 namespace GameVis;
@@ -34,6 +39,8 @@ public partial class SettingsMenuWindow : Window
 
         Loaded += (_, _) => { RefreshValues(); _loading = false; };
     }
+
+    // ---------------------------------------------------------------- tabs
 
     private void OnTab(object sender, RoutedEventArgs e)
     {
@@ -211,9 +218,11 @@ public partial class SettingsMenuWindow : Window
         foreach (var p in sorted)
         {
             var col = Draw.PlayerColor(p, _s);
+            byte cardAlpha = ReferenceEquals(p, _selected) ? (byte)0x22 : (byte)0x0A;
+
             var card = new Border
             {
-                Background = new SolidColorBrush(Color.FromArgb(ReferenceEquals(p, _selected) ? 0x22 : 0x0A, 0xFF, 0xFF, 0xFF)),
+                Background = new SolidColorBrush(Color.FromArgb(cardAlpha, 0xFF, 0xFF, 0xFF)),
                 BorderBrush = new SolidColorBrush(ReferenceEquals(p, _selected) ? col : Color.FromRgb(0x1E, 0x26, 0x36)),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(10),
@@ -227,7 +236,7 @@ public partial class SettingsMenuWindow : Window
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            var dot = new System.Windows.Shapes.Ellipse
+            var dot = new Ellipse
             {
                 Width = 9, Height = 9,
                 Fill = new SolidColorBrush(col),
@@ -306,9 +315,13 @@ public partial class SettingsMenuWindow : Window
         LblRange.Text = Math.Round(_s.RadarRange) + " m";
 
         BtnTeamColor.Content = _s.TeamColor;
+        BtnTeamColor.Background = Draw.Brush(_s.TeamColor);
         BtnEnemyColor.Content = _s.EnemyColor;
+        BtnEnemyColor.Background = Draw.Brush(_s.EnemyColor);
         BtnBoxColor.Content = _s.BoxColor;
+        BtnBoxColor.Background = Draw.Brush(_s.BoxColor);
         BtnNameColor.Content = _s.NameColor;
+        BtnNameColor.Background = Draw.Brush(_s.NameColor);
 
         BtnHkMenu.Content = _s.MenuKey;
         BtnHkRadar.Content = _s.RadarKey;
