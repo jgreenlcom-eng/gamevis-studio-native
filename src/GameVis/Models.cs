@@ -100,7 +100,7 @@ public sealed class AppSettings
             sb.Append('"').Append(p.Name).Append("\":");
             if (v is bool b) sb.Append(b ? "true" : "false");
             else if (v is double d) sb.Append(d.ToString(CultureInfo.InvariantCulture));
-            else sb.Append('"').Append(v?.ToString()?.Replace("\"", """")).Append('"');
+            else sb.Append(System.Text.Json.JsonSerializer.Serialize(v?.ToString() ?? ""));
             if (i < props.Length - 1) sb.Append(',');
         }
         sb.Append('}');
