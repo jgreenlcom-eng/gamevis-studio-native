@@ -1,5 +1,7 @@
-// Generates assets/gamevis.ico at 256/128/64/48/32/16 - pure Node, no dependencies.
-// A rounded gradient tile with a white "G", matching the in-app logo.
+// Generates the GameVis icon (256/128/64/48/32/16) at BOTH locations the build needs:
+//   assets/gamevis.ico              - used by installer/GameVis.iss
+//   src/GameVis/assets/gamevis.ico  - used by GameVis.csproj (<ApplicationIcon>)
+// Pure Node, no dependencies. Run from the repository root.
 const fs = require('fs');
 const zlib = require('zlib');
 const path = require('path');
@@ -82,6 +84,15 @@ function ico(entries) {
 
 const sizes = [256, 128, 64, 48, 32, 16];
 const entries = sizes.map(size => ({ size, data: render(size) }));
-fs.mkdirSync('assets', { recursive: true });
-fs.writeFileSync(path.join('assets', 'gamevis.ico'), ico(entries));
-console.log('assets/gamevis.ico written (' + sizes.join('/') + ')');
+const icon = ico(entries);
+
+const targets = [
+  path.join('assets', 'gamevis.ico'),
+  path.join('src', 'GameVis', 'assets', 'gamevis.ico')
+];
+
+for (const target of targets) {
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, icon);
+  console.log('wrote ' + target + ' (' + icon.length + ' bytes)');
+}

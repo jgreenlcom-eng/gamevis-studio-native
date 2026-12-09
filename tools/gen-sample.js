@@ -1,4 +1,7 @@
-// Generates assets/sample-session.json - a 30-second sample recording (10 players @ 20 fps).
+// Generates the sample recording at BOTH locations the build needs:
+//   assets/sample-session.json              - alongside the installer inputs
+//   src/GameVis/assets/sample-session.json  - copied next to the exe by the csproj
+// Pure Node, no dependencies. Run from the repository root.
 const fs = require('fs');
 const path = require('path');
 
@@ -35,6 +38,14 @@ for (let f = 0; f < FPS * SECONDS; f++) {
   });
 }
 
-fs.mkdirSync('assets', { recursive: true });
-fs.writeFileSync(path.join('assets', 'sample-session.json'), JSON.stringify({ fps: FPS, source: 'sample', frames }));
-console.log('assets/sample-session.json written (' + frames.length + ' frames)');
+const json = JSON.stringify({ fps: FPS, source: 'sample', frames });
+const targets = [
+  path.join('assets', 'sample-session.json'),
+  path.join('src', 'GameVis', 'assets', 'sample-session.json')
+];
+
+for (const target of targets) {
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, json);
+  console.log('wrote ' + target + ' (' + frames.length + ' frames)');
+}
