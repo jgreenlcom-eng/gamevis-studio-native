@@ -1,0 +1,24 @@
+<Window x:Class="GameVis.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:GameVis"
+        Title="GameVis Studio"
+        Height="820" Width="1360"
+        MinHeight="600" MinWidth="900"
+        Background="#0B0E14"
+        WindowStartupLocation="CenterScreen"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        Focusable="True"
+        KeyDown="OnKeyDown"
+        KeyUp="OnKeyUp">
+  <Grid>
+    <local:DrawingSurface x:Name="Surface"
+                          ClipToBounds="True"
+                          MouseDown="OnMouseDown"
+                          MouseUp="OnMouseUp"
+                          MouseMove="OnMouseMove"
+                          MouseWheel="OnMouseWheel"
+                          Render="OnRender" />
+  </Grid>
+</Window>
