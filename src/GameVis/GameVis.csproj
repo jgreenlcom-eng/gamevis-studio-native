@@ -11,7 +11,7 @@
     <RootNamespace>GameVis</RootNamespace>
     <ApplicationIcon>assets\gamevis.ico</ApplicationIcon>
 
-    <!-- Assembly metadata: the SDK generates the AssemblyInfo for these,
+    <!-- Assembly metadata: the SDK generates AssemblyInfo from these,
          so they must NOT also be declared with [assembly:] attributes in code. -->
     <Product>GameVis Studio</Product>
     <AssemblyTitle>GameVis Studio</AssemblyTitle>
