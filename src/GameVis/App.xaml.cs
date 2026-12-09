@@ -1,10 +1,5 @@
 using System.Windows;
 
-[assembly: System.Reflection.AssemblyTitle("GameVis Studio")]
-[assembly: System.Reflection.AssemblyProduct("GameVis Studio")]
-[assembly: System.Reflection.AssemblyVersion("2.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.0.0.0")]
-
 namespace GameVis;
 
 public partial class App : Application
@@ -29,7 +24,6 @@ public partial class App : Application
 
     private void RunSmokeTest(string outPath)
     {
-        int code = 0;
         try
         {
             var w = new MainWindow();
@@ -38,15 +32,18 @@ public partial class App : Application
             Dispatcher.BeginInvoke(new Action(() =>
             {
                 string json;
+                int code = 0;
                 try
                 {
                     bool ok = w.Players.Count == 12 && w.Camera is not null && w.Settings is not null;
                     json = $"{{\"ok\":{(ok ? "true" : "false")},\"players\":{w.Players.Count}," +
                            $"\"menuKey\":\"{w.Settings.MenuKey}\",\"mode\":\"sim\"}}";
+                    if (!ok) code = 1;
                 }
                 catch (Exception ex)
                 {
                     json = "{\"ok\":false,\"error\":\"" + ex.Message.Replace("\"", "'") + "\"}";
+                    code = 1;
                 }
 
                 try { System.IO.File.WriteAllText(outPath, json); } catch { }
