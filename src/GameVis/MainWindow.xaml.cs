@@ -148,6 +148,7 @@ public partial class MainWindow : Window
 
     private void OnKeyUp(object sender, KeyEventArgs e) => _keys[e.Key] = false;
 
+    /// <summary>Handles the DrawingSurface.Render event.</summary>
     private void OnRender(object sender, DrawingContext dc)
     {
         double w = ActualWidth, h = ActualHeight;

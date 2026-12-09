@@ -3,7 +3,11 @@ using System.Windows.Media;
 
 namespace GameVis;
 
-/// <summary>Minimal WPF drawing host: a FrameworkElement that raises a render callback.</summary>
+/// <summary>
+/// Drawing host: a FrameworkElement that raises <see cref="Render"/> so the XAML
+/// can attach a render handler (Render is a real event here, not the protected
+/// FrameworkElement.OnRender method).
+/// </summary>
 public class DrawingSurface : FrameworkElement
 {
     public DrawingSurface()
@@ -11,11 +15,12 @@ public class DrawingSurface : FrameworkElement
         Focusable = true;
     }
 
+    /// <summary>Raised on every render pass; the handler receives the DrawingContext.</summary>
+    public event EventHandler<DrawingContext>? Render;
+
     protected override void OnRender(DrawingContext drawingContext)
     {
         base.OnRender(drawingContext);
-        SurfaceRender?.Invoke(this, drawingContext);
+        Render?.Invoke(this, drawingContext);
     }
-
-    public event EventHandler<DrawingContext>? SurfaceRender;
 }

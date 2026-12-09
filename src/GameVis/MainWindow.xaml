@@ -14,6 +14,7 @@
         KeyUp="OnKeyUp">
   <Grid>
     <local:DrawingSurface x:Name="Surface"
+                          Focusable="True"
                           ClipToBounds="True"
                           MouseDown="OnMouseDown"
                           MouseUp="OnMouseUp"
