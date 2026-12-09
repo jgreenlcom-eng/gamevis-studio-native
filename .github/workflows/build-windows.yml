@@ -24,6 +24,16 @@ jobs:
         run: |
           node tools/make-icon.js
           node tools/gen-sample.js
+      - name: Verify icon exists before compiling
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path 'src/GameVis/assets' | Out-Null
+          Copy-Item 'assets/gamevis.ico' 'src/GameVis/assets/gamevis.ico' -Force
+          Copy-Item 'assets/sample-session.json' 'src/GameVis/assets/sample-session.json' -Force
+          foreach ($p in @('assets/gamevis.ico', 'src/GameVis/assets/gamevis.ico')) {
+            if (-not (Test-Path $p)) { throw "icon missing at $p" }
+            Write-Host ("OK " + $p + " (" + (Get-Item $p).Length + " bytes)")
+          }
       - name: Compile the application
         id: build
         continue-on-error: true
